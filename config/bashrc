@@ -262,7 +262,6 @@ alias int_cpu="srun \
 	--job-name=interact-cpu \
 	--pty /bin/bash"
 alias codex2='CODEX_HOME=~/.codex-2 codex'
-alias codex2='CODEX_HOME=~/.codex-2 codex'
 
 
 # Added by Antigravity CLI installer
