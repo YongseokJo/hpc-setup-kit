@@ -55,7 +55,7 @@ alias MI="source ~/pyenv/MI/bin/activate"
 alias tt="tmux attach -t 0"
 alias reload_bash="source ~/.bash_profile"
 alias gpu_check="~carriero/bin/gpuUsage -t 4 -u $USER"
-alias rr="ssh dt-login02"
+alias rr="ssh quser43"
 alias cd_p1="cd /projects/benb/gkerex"
 alias cd_p2="cd /projects/bfpt/gkerex"
 alias cd_w1="cd /work/nvme/benb/gkerex"
@@ -261,3 +261,9 @@ alias int_cpu="srun \
 	--time=48:00:00 \
 	--job-name=interact-cpu \
 	--pty /bin/bash"
+alias codex2='CODEX_HOME=~/.codex-2 codex'
+alias codex2='CODEX_HOME=~/.codex-2 codex'
+
+
+# Added by Antigravity CLI installer
+export PATH="/home/vjl4366/.local/bin:$PATH"

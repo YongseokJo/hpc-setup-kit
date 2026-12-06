@@ -16,9 +16,16 @@
 
 set -u  # deliberately no -e / pipefail: `sort | head` raises SIGPIPE.
 
-PROJECTS="$HOME/.claude/projects"
+# Honor CLAUDE_CONFIG_DIR so per-account wrappers (claude-nu / claude-jo)
+# resume sessions from their OWN config, not always the default one.
+PROJECTS="${CLAUDE_CONFIG_DIR:-$HOME/.claude}/projects"
 # The command used to resume a session. Edit to taste.
+# CLAUDE_CONFIG_DIR, if set, is inherited by this child process.
 RESUME_CMD="claude --dangerously-skip-permissions --resume"
+# What to SHOW the user.  Under a per-account wrapper the exec inherits
+# CLAUDE_CONFIG_DIR, but a copy-pasted plain "claude --resume" would not --
+# it would land on the default account.  So print the account command.
+RESUME_SHOW="${CLAUDE_ACCT_CMD:-claude} --dangerously-skip-permissions --resume"
 
 usage() {
   cat <<'EOF'
@@ -105,7 +112,7 @@ report_repo() {
 
   printf '%s  main session:\n' "$label"
   printf '  %s  (%s, last active %s)\n' "$id" "$(human_size "$size")" "$(rel_time "$mtime")"
-  printf '  resume:  %s %s\n' "$RESUME_CMD" "$id"
+  printf '  resume:  %s %s\n' "$RESUME_SHOW" "$id"
 
   (( show_others )) || return 0
   local printed=0 mt sz pf
